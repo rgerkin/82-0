@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Suns 82-0</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-panel">
+        <header class="topbar">
+          <div class="brand-lockup">
+            <div class="sunburst" aria-hidden="true">
+              <span></span>
+            </div>
+            <div>
+              <h1>Suns 82-0</h1>
+              <p>Phoenix-only all-time roster builder</p>
+            </div>
+          </div>
+          <button id="resetButton" class="icon-button" type="button" aria-label="Reset game" title="Reset game">
+            ↻
+          </button>
+        </header>
+
+        <div class="status-strip">
+          <div>
+            <span class="label">Round</span>
+            <strong id="roundLabel">1 / 5</strong>
+          </div>
+          <div>
+            <span class="label">Team</span>
+            <strong>PHX</strong>
+          </div>
+          <div>
+            <span class="label">Era</span>
+            <strong id="eraLabel">--</strong>
+          </div>
+        </div>
+
+        <section id="spinView" class="spin-view">
+          <div class="spin-card">
+            <div class="slot-machine" aria-live="polite">
+              <div class="slot-team">PHX</div>
+              <div id="slotEra" class="slot-era">----</div>
+            </div>
+            <button id="spinButton" class="primary-button" type="button">Spin Suns Era</button>
+          </div>
+        </section>
+
+        <section id="draftView" class="draft-view hidden">
+          <div class="draft-toolbar">
+            <div class="search-wrap">
+              <input id="searchInput" type="search" placeholder="Search Suns players" autocomplete="off" />
+            </div>
+            <select id="sortSelect" aria-label="Sort players">
+              <option value="ppg">PPG</option>
+              <option value="rpg">RPG</option>
+              <option value="apg">APG</option>
+              <option value="name">A-Z</option>
+            </select>
+          </div>
+          <div id="playerList" class="player-list" aria-live="polite"></div>
+        </section>
+
+        <section id="completeView" class="complete-view hidden">
+          <div class="result-card">
+            <div>
+              <span class="label">Projected Record</span>
+              <div id="recordValue" class="record-value">--</div>
+            </div>
+            <div>
+              <span class="label">Team OVR</span>
+              <div id="ovrValue" class="ovr-value">--</div>
+            </div>
+          </div>
+          <canvas id="shareCanvas" width="720" height="900" aria-label="Share image preview"></canvas>
+          <div class="result-actions">
+            <button id="downloadButton" class="primary-button" type="button">Download JPEG</button>
+            <button id="buildAgainButton" class="secondary-button" type="button">Build Again</button>
+          </div>
+        </section>
+      </section>
+
+      <aside class="roster-panel">
+        <h2>Roster</h2>
+        <div id="rosterGrid" class="roster-grid"></div>
+        <div class="score-preview">
+          <span class="label">Live OVR</span>
+          <strong id="liveOvr">0.0</strong>
+        </div>
+      </aside>
+    </main>
+
+    <dialog id="positionDialog">
+      <form method="dialog" class="position-dialog">
+        <h3 id="positionPlayerName">Choose Position</h3>
+        <div id="positionButtons" class="position-buttons"></div>
+        <button class="secondary-button" value="cancel">Cancel</button>
+      </form>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RAMMS 82-0</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="game">
+        <header class="topbar">
+          <div class="brand">
+            <div class="mark" aria-hidden="true">R</div>
+            <div>
+              <h1>RAMMS 82-0</h1>
+              <p>Sheet-powered roster builder</p>
+            </div>
+          </div>
+          <button id="resetButton" class="icon-button" type="button" aria-label="Reset" title="Reset">↻</button>
+        </header>
+
+        <section class="status">
+          <div>
+            <span class="label">Round</span>
+            <strong id="roundLabel">1 / 5</strong>
+          </div>
+          <div>
+            <span class="label">Team</span>
+            <strong id="teamLabel">--</strong>
+          </div>
+          <div>
+            <span class="label">Year</span>
+            <strong id="yearLabel">--</strong>
+          </div>
+        </section>
+
+        <section id="loadingView" class="loading-view">
+          <p>Loading RAMMS sheet...</p>
+        </section>
+
+        <section id="spinView" class="spin-view hidden">
+          <div class="wheel-grid" aria-live="polite">
+            <div class="wheel">
+              <span class="wheel-label">Team</span>
+              <strong id="wheelTeam">----</strong>
+            </div>
+            <div class="wheel">
+              <span class="wheel-label">Year</span>
+              <strong id="wheelYear">----</strong>
+            </div>
+          </div>
+          <button id="spinButton" class="primary-button" type="button">Spin</button>
+        </section>
+
+        <section id="draftView" class="draft-view hidden">
+          <div class="draft-head">
+            <input id="searchInput" type="search" placeholder="Search players" autocomplete="off" />
+            <select id="sortSelect" aria-label="Sort players">
+              <option value="points">PTS</option>
+              <option value="rebounds">REB</option>
+              <option value="assists">AST</option>
+              <option value="name">A-Z</option>
+            </select>
+          </div>
+          <div id="playerList" class="player-list"></div>
+        </section>
+
+        <section id="completeView" class="complete-view hidden">
+          <div class="score-card">
+            <div>
+              <span class="label">Projected Record</span>
+              <strong id="recordValue">--</strong>
+            </div>
+            <div>
+              <span class="label">Team OVR</span>
+              <strong id="ovrValue">--</strong>
+            </div>
+          </div>
+          <canvas id="shareCanvas" width="720" height="900"></canvas>
+          <div class="actions">
+            <button id="downloadButton" class="primary-button" type="button">Download JPEG</button>
+            <button id="buildAgainButton" class="secondary-button" type="button">Build Again</button>
+          </div>
+        </section>
+      </section>
+
+      <aside class="lineup">
+        <h2>Lineup</h2>
+        <div id="lineupList" class="lineup-list"></div>
+        <div class="live-score">
+          <span class="label">Live OVR</span>
+          <strong id="liveOvr">0.0</strong>
+        </div>
+        <p id="dataNote" class="data-note"></p>
+      </aside>
+    </main>
+
+    <dialog id="positionDialog">
+      <form method="dialog" class="position-dialog">
+        <h3 id="positionPlayerName">Choose Position</h3>
+        <div id="positionButtons" class="position-buttons"></div>
+        <button class="secondary-button" value="cancel">Cancel</button>
+      </form>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
